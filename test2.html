@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      background-color: black;
+    }
+/* Basic styles for the container and circles */
+.circle-container {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 50px;
+}
+
+.circle {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 24px;
+  color: #ff7700;
+  overflow: hidden;
+}
+
+.circle:hover {
+  background-color: #2980b9;
+}
+
+.number {
+  position: relative;
+  z-index: 2;
+}
+
+.content {
+  display: none;
+  position: absolute;
+  background-color: #f1c40f;
+  padding: 10px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 14px;
+  max-width: 120px;
+  text-align: center;
+}
+
+/* Hover animation: Slide content in from the left and right */
+.left:hover .content {
+  display: block;
+  animation: slideInFromLeft 0.5s ease forwards;
+}
+
+.right:hover .content {
+  display: block;
+  animation: slideInFromRight 0.5s ease forwards;
+}
+
+/* Animation for sliding in from the left */
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Animation for sliding in from the right */
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Radar-like pulsing effect (circle expansion) */
+.circle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: radarPulse 2s infinite ease-in-out;
+  z-index: 1;
+}
+
+@keyframes radarPulse {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  25% {
+    width: 50px;
+    height: 50px;
+    opacity: 0.6;
+  }
+  50% {
+    width: 100px;
+    height: 100px;
+    opacity: 0.3;
+  }
+  75% {
+    width: 150px;
+    height: 150px;
+    opacity: 0;
+  }
+  100% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="circle-container">
+    <div class="circle left" data-number="1">
+      <div class="content">Left 1: Information</div>
+      <span class="number">1</span>
+    </div>
+    <div class="circle left" data-number="2">
+      <div class="content">Left 2: Details</div>
+      <span class="number">2</span>
+    </div>
+    <div class="circle right" data-number="3">
+      <div class="content">Right 1: More Info</div>
+      <span class="number">3</span>
+    </div>
+    <div class="circle right" data-number="4">
+      <div class="content">Right 2: Additional Info</div>
+      <span class="number">4</span>
+    </div>
+  </div>
+</body>
+</html>
